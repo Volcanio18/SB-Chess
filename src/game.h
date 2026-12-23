@@ -15,7 +15,7 @@ bool game_init(Game &game, SDL_Renderer *renderer);
 void game_event(Game &game, const SDL_Event &event);
 
 // Logique du jeu. dt = temps écoulé depuis la dernière frame, en secondes.
-void game_update(Game &game, float dt);
+void game_update(Game &game);
 
 // Dessine la frame (le RenderPresent est fait par main.cpp).
 void game_draw(const Game &game, SDL_Renderer *renderer);

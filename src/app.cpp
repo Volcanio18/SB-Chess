@@ -21,17 +21,6 @@ bool app_init(AppState &app) {
     return true;
 }
 
-void app_reset_clock(AppState &app) {
-    app.last_ticks = SDL_GetTicksNS();
-}
-
-float app_tick(AppState &app) {
-    Uint64 now = SDL_GetTicksNS();
-    float dt = static_cast<float>(now - app.last_ticks) / SDL_NS_PER_SECOND;
-    app.last_ticks = now;
-    return dt;
-}
-
 void app_quit(AppState &app) {
     if (app.renderer) {
         SDL_DestroyRenderer(app.renderer);

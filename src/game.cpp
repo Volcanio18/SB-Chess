@@ -14,7 +14,7 @@ bool game_init(Game & game, SDL_Renderer * /*renderer*/) {
 void game_event(Game & /*game*/, const SDL_Event & /*event*/) {
 }
 
-void game_update(Game & /*game*/, float /*dt*/) {
+void game_update(Game & /*game*/) {
 }
 
 void game_draw(const Game & game, SDL_Renderer *renderer) {
