@@ -1,4 +1,5 @@
 #pragma once
+#include <iostream>
 
 class ChessBoard {
 public:
@@ -12,10 +13,15 @@ public:
     ChessBoard &operator=(const ChessBoard&) = delete;
     ChessBoard &operator=(ChessBoard&&) = delete;
 
-    void draw() const;
-    void update();
+    void setupClassic();
+
+    unsigned char size() const { return nbSquare; }
+    signed char at(int row, int col) const { return board[row][col]; }
+
+    friend std::ostream &operator<<(std::ostream &os, const ChessBoard &chess);
 
 private:
-    unsigned char **board;
+    signed char **board;
     unsigned char nbSquare;
+    signed char turn = 1;
 };
