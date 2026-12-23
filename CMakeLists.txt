@@ -13,10 +13,12 @@ endif()
 
 find_package(SDL3 REQUIRED CONFIG)
 
+# --- Jeu ---
 add_executable(${PROJECT_NAME}
     src/main.cpp
     src/app.cpp
     src/game.cpp
+    src/board.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src lib)
@@ -29,3 +31,13 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/assets"
         "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
 )
+
+# --- Tests ---
+add_executable(test_board
+    tests/test_board.cpp
+    src/board.cpp
+)
+
+target_include_directories(test_board PRIVATE src)
+target_compile_options(test_board PRIVATE -Wall -Wextra -fsanitize=address,undefined)
+target_link_options(test_board PRIVATE -fsanitize=address,undefined)
