@@ -13,9 +13,6 @@ SDL_AppResult SDL_AppInit(void **appstate, int /*argc*/, char* /*argv*/[]) {
     if (!app_init(*state)) return SDL_APP_FAILURE;
     if (!game_init(state->game, state->renderer)) return SDL_APP_FAILURE;
 
-    // Après game_init : le temps de chargement ne doit pas compter dans le premier dt.
-    app_reset_clock(*state);
-
     return SDL_APP_CONTINUE;
 }
 
@@ -32,11 +29,9 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 SDL_AppResult SDL_AppIterate(void *appstate) {
     AppState *state = static_cast<AppState*>(appstate);
 
-    float dt = app_tick(*state);
-    game_update(state->game, dt);
+    game_update(state->game);
 
     game_draw(state->game, state->renderer);
-    SDL_RenderPresent(state->renderer);
 
     return SDL_APP_CONTINUE;
 }

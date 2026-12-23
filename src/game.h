@@ -1,9 +1,11 @@
 #pragma once
 
+#include "board.h"
 #include <SDL3/SDL.h>
 
 // Tout l'état propre au jeu (joueur, score, textures...)
 struct Game {
+    ChessBoard *board = nullptr;
 };
 
 // Charge les ressources du jeu. Renvoie false en cas d'erreur.
@@ -13,7 +15,7 @@ bool game_init(Game &game, SDL_Renderer *renderer);
 void game_event(Game &game, const SDL_Event &event);
 
 // Logique du jeu. dt = temps écoulé depuis la dernière frame, en secondes.
-void game_update(Game &game, float dt);
+void game_update(Game &game);
 
 // Dessine la frame (le RenderPresent est fait par main.cpp).
 void game_draw(const Game &game, SDL_Renderer *renderer);

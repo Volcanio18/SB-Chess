@@ -11,7 +11,11 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug)
 endif()
 
-find_package(SDL3 REQUIRED CONFIG)
+set(SDLTTF_VENDORED ON)
+
+add_subdirectory(external/SDL EXCLUDE_FROM_ALL)
+add_subdirectory(external/SDL_net EXCLUDE_FROM_ALL)
+add_subdirectory(external/SDL_ttf EXCLUDE_FROM_ALL)
 
 # --- Jeu ---
 add_executable(${PROJECT_NAME}
@@ -22,7 +26,8 @@ add_executable(${PROJECT_NAME}
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE src lib)
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
+target_link_libraries(${PROJECT_NAME}
+                      PRIVATE SDL3_net::SDL3_net SDL3_ttf::SDL3_ttf SDL3::SDL3)
 target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
 target_compile_definitions(${PROJECT_NAME} PRIVATE GAME_TITLE="${PROJECT_NAME}")
 
