@@ -1,9 +1,11 @@
 #pragma once
 
+#include "board.h"
 #include <SDL3/SDL.h>
 
 // Tout l'état propre au jeu (joueur, score, textures...)
 struct Game {
+    ChessBoard *board = nullptr;
 };
 
 // Charge les ressources du jeu. Renvoie false en cas d'erreur.

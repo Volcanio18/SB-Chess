@@ -36,7 +36,6 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     game_update(state->game, dt);
 
     game_draw(state->game, state->renderer);
-    SDL_RenderPresent(state->renderer);
 
     return SDL_APP_CONTINUE;
 }
